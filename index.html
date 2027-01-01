@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Kary — Con amor, Alfredo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuentes de Google: Cormorant Garamond (Serif elegante) e Inter (Sans-serif limpia) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF6F0',
+                        parchment: '#F3ECE1',
+                        burgundy: '#6B2737',
+                        burgundyDark: '#4A1824',
+                        gold: '#C5A059',
+                        goldLight: '#DFC592',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo suave con textura sutil de gradiente */
+        body {
+            background: radial-gradient(circle at top center, #FDFBF7 0%, #F5EFE6 55%, #EDE3D5 100%);
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+        }
+
+        /* Animación de entrada de la tarjeta */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Contenedor de destellos / corazones flotantes */
+        #ambient-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Transición suave para la nota secreta */
+        .note-reveal {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(8px);
+            transition: max-height 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.6s ease,
+                        transform 0.6s ease,
+                        margin-top 0.5s ease;
+        }
+
+        .note-reveal.is-open {
+            max-height: 260px;
+            opacity: 1;
+            transform: translateY(0);
+            margin-top: 1.5rem;
+        }
+
+        /* Brillo sutil para el corazón superior */
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.06); opacity: 1; }
+        }
+
+        .heart-pulse {
+            animation: gentlePulse 3.6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6 font-sans text-stone-800 antialiased relative">
+
+    <!-- Lienzo ligero para destellos y corazones muy sutiles -->
+    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+    <!-- Tarjeta Principal -->
+    <main class="relative z-10 w-full max-w-md bg-white/85 backdrop-blur-md rounded-3xl shadow-[0_20px_50px_rgba(107,39,55,0.08)] border border-gold/25 p-7 sm:p-10 text-center animate-fade-up">
+        
+        <!-- Ornamento superior -->
+        <div class="flex flex-col items-center mb-6">
+            <div class="w-12 h-12 rounded-full bg-cream border border-gold/30 flex items-center justify-center mb-4 shadow-sm">
+                <!-- Ícono minimalista de corazón -->
+                <svg class="w-6 h-6 text-burgundy heart-pulse" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+            <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-burgundy tracking-tight">
+                Para Kary
+            </h1>
+            <div class="flex items-center justify-center gap-3 mt-3 w-full max-w-[160px]">
+                <span class="h-px flex-1 bg-gradient-to-r from-transparent to-gold/60"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-gold/80"></span>
+                <span class="h-px flex-1 bg-gradient-to-l from-transparent to-gold/60"></span>
+            </div>
+        </div>
+
+        <!-- Contador en tiempo real desde el 9 de septiembre de 2004 -->
+        <section class="bg-cream/80 border border-gold/20 rounded-2xl px-4 py-4 mb-7" aria-label="Tiempo juntos">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-stone-500 font-medium mb-2.5">
+                Nuestro tiempo juntos
+            </p>
+            <div class="grid grid-cols-3 gap-2 divide-x divide-gold/20">
+                <div class="px-1">
+                    <span id="years-count" class="block font-serif text-2xl sm:text-3xl font-semibold text-burgundy leading-none">22</span>
+                    <span id="years-label" class="block text-[11px] text-stone-500 mt-1">años</span>
+                </div>
+                <div class="px-1">
+                    <span id="months-count" class="block font-serif text-2xl sm:text-3xl font-semibold text-burgundy leading-none">0</span>
+                    <span id="months-label" class="block text-[11px] text-stone-500 mt-1">meses</span>
+                </div>
+                <div class="px-1">
+                    <span id="days-count" class="block font-serif text-2xl sm:text-3xl font-semibold text-burgundy leading-none">0</span>
+                    <span id="days-label" class="block text-[11px] text-stone-500 mt-1">días</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dedicatoria principal -->
+        <section class="mb-8 px-1">
+            <p class="font-serif italic text-xl sm:text-[1.35rem] leading-relaxed text-stone-700">
+                “22 años eligiendo tu risa, tu paz y tu mano. Gracias por caminar conmigo, por nuestra familia y por cada día a tu lado. Te quiero y te amo hoy más que ayer.”
+            </p>
+        </section>
+
+        <!-- Botón interactivo para revelar segunda nota -->
+        <div>
+            <button
+                id="reveal-btn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="secret-note"
+                class="inline-flex items-center justify-center gap-2 rounded-full bg-burgundy text-cream px-7 py-3.5 text-sm font-medium tracking-wide shadow-md shadow-burgundy/20 hover:bg-burgundyDark active:scale-[0.98] transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-white"
+            >
+                <span id="btn-text">Un mensaje más...</span>
+                <svg id="btn-icon" class="w-4 h-4 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+            </button>
+
+            <!-- Nota desplegable -->
+            <div id="secret-note" class="note-reveal" aria-hidden="true">
+                <div class="bg-parchment/80 border border-gold/30 rounded-2xl p-5 sm:p-6 shadow-inner">
+                    <p class="text-sm sm:text-[15px] leading-relaxed text-stone-700">
+                        Escanea esto cuando necesites recordar cuánto significas para mí.
+                    </p>
+                    <p class="font-serif text-lg sm:text-xl font-medium text-burgundy mt-3">
+                        Con todo mi amor, Alfredo.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pie de tarjeta -->
+        <footer class="mt-9 pt-5 border-t border-gold/20">
+            <p class="text-xs tracking-wide text-stone-500">
+                Con amor, Alfredo <span class="text-gold mx-1">•</span> Septiembre 2004 – Presente
+            </p>
+        </footer>
+    </main>
+
+    <script>
+        /**
+         * Calcula con precisión calendario los años, meses y días
+         * transcurridos desde el 9 de septiembre de 2004.
+         */
+        function updateTogetherCounter() {
+            const startDate = new Date(2004, 8, 9); // Mes 8 = Septiembre (0-indexado)
+            const now = new Date();
+
+            let years = now.getFullYear() - startDate.getFullYear();
+            let months = now.getMonth() - startDate.getMonth();
+            let days = now.getDate() - startDate.getDate();
+
+            if (days < 0) {
+                months -= 1;
+                const previousMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+                days += previousMonth.getDate();
+            }
+
+            if (months < 0) {
+                years -= 1;
+                months += 12;
+            }
+
+            document.getElementById('years-count').textContent = years;
+            document.getElementById('years-label').textContent = years === 1 ? 'año' : 'años';
+
+            document.getElementById('months-count').textContent = months;
+            document.getElementById('months-label').textContent = months === 1 ? 'mes' : 'meses';
+
+            document.getElementById('days-count').textContent = days;
+            document.getElementById('days-label').textContent = days === 1 ? 'día' : 'días';
+        }
+
+        /**
+         * Controla la apertura suave de la nota adicional.
+         */
+        function setupRevealButton() {
+            const btn = document.getElementById('reveal-btn');
+            const btnText = document.getElementById('btn-text');
+            const btnIcon = document.getElementById('btn-icon');
+            const note = document.getElementById('secret-note');
+
+            let isOpen = false;
+
+            btn.addEventListener('click', () => {
+                isOpen = !isOpen;
+                note.classList.toggle('is-open', isOpen);
+                note.setAttribute('aria-hidden', String(!isOpen));
+                btn.setAttribute('aria-expanded', String(isOpen));
+
+                btnText.textContent = isOpen ? 'Cerrar nota' : 'Un mensaje más...';
+                btnIcon.style.transform = isOpen ? 'rotate(45deg)' : 'rotate(0deg)';
+            });
+        }
+
+        /**
+         * Animación ligera en Canvas con destellos dorados y
+         * corazones diminutos muy sutiles flotando hacia arriba.
+         */
+        function initAmbientCanvas() {
+            const canvas = document.getElementById('ambient-canvas');
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            let width = 0;
+            let height = 0;
+            let particles = [];
+
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                canvas.style.width = `${width}px`;
+                canvas.style.height = `${height}px`;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function createParticle(startAtBottom = false) {
+                const isHeart = Math.random() < 0.28;
+                return {
+                    x: Math.random() * width,
+                    y: startAtBottom ? height + 20 : Math.random() * height,
+                    size: isHeart ? 5 + Math.random() * 5 : 1.5 + Math.random() * 2.5,
+                    speedY: 0.18 + Math.random() * 0.32,
+                    driftX: (Math.random() - 0.5) * 0.25,
+                    opacity: isHeart ? 0.10 + Math.random() * 0.10 : 0.18 + Math.random() * 0.22,
+                    isHeart,
+                    phase: Math.random() * Math.PI * 2
+                };
+            }
+
+            function drawHeart(x, y, size, opacity) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.scale(size / 10, size / 10);
+                ctx.beginPath();
+                ctx.moveTo(0, 3);
+                ctx.bezierCurveTo(0, 0, -5, 0, -5, 3);
+                ctx.bezierCurveTo(-5, 6, 0, 9, 0, 11);
+                ctx.bezierCurveTo(0, 9, 5, 6, 5, 3);
+                ctx.bezierCurveTo(5, 0, 0, 0, 0, 3);
+                ctx.closePath();
+                ctx.fillStyle = `rgba(107, 39, 55, ${opacity})`;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function populate() {
+                const count = Math.min(24, Math.max(14, Math.floor(width / 40)));
+                particles = Array.from({ length: count }, () => createParticle(false));
+            }
+
+            let time = 0;
+            function animate() {
+                time += 0.01;
+                ctx.clearRect(0, 0, width, height);
+
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.y -= p.speedY;
+                    p.x += p.driftX + Math.sin(time + p.phase) * 0.12;
+
+                    if (p.y < -25) {
+                        particles[i] = createParticle(true);
+                        continue;
+                    }
+
+                    if (p.isHeart) {
+                        drawHeart(p.x, p.y, p.size, p.opacity);
+                    } else {
+                        const twinkle = 0.7 + 0.3 * Math.sin(time * 2 + p.phase);
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(197, 160, 89, ${p.opacity * twinkle})`;
+                        ctx.fill();
+                    }
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            resize();
+            populate();
+            animate();
+            window.addEventListener('resize', () => {
+                resize();
+                populate();
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateTogetherCounter();
+            setupRevealButton();
+            initAmbientCanvas();
+        });
+    </script>
+</body>
+</html>
